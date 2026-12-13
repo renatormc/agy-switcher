@@ -46,11 +46,28 @@ To update, run the install command again. To install a specific version, set `VE
 directory can be changed with `INSTALL_DIR` / `AGY_SWITCH_INSTALL_DIR`.
 
 You can also download a binary from the
-[releases page](https://github.com/renatormc/agy-switcher/releases), or build it with Go:
+[releases page](https://github.com/renatormc/agy-switcher/releases).
+
+### From source
+
+Requires [Go](https://go.dev/dl/) 1.27 or newer. `go install` builds the binary and puts it
+in `$GOBIN`, or `$(go env GOPATH)/bin` if that is not set (usually `~/go/bin`, or
+`%USERPROFILE%\go\bin` on Windows). Make sure that directory is on your `PATH`.
 
 ```bash
-go install github.com/renatormc/agy-switcher/cmd/agy-switch@latest
+go install github.com/renatormc/agy-switcher/cmd/agy-switch@latest   # latest release
+go install github.com/renatormc/agy-switcher/cmd/agy-switch@v0.3.0   # a specific version
 ```
+
+To build from a local clone instead:
+
+```bash
+git clone https://github.com/renatormc/agy-switcher.git
+cd agy-switcher
+go install ./cmd/agy-switch
+```
+
+To update, run the same command again (after `git pull` for a clone).
 
 To uninstall, delete the `agy-switch` binary. Saved profiles in `~/.agy-switch` are not
 removed. Delete that directory if you don't need them.
@@ -101,8 +118,15 @@ Requires [Go](https://go.dev/dl/) 1.27 or newer.
 ```bash
 go run ./cmd/agy-switch --help
 go test ./...
-go build -o agy-switch ./cmd/agy-switch
+go build ./cmd/agy-switch
 ```
+
+`agy-switch --version` reports the version that the Go toolchain records in the binary: the
+release tag for `go install ...@vX.Y.Z`, or a version derived from git for a local build.
+Release builds set it explicitly with `-ldflags "-X main.version=..."`.
+
+[`manage.sh`](manage.sh) wraps these commands for convenience (`run`, `build`, `install`,
+`uninstall`, `test`). `./manage.sh install` installs to `~/.local/bin`, or to `INSTALL_DIR`.
 
 To publish a release, push a version tag. The
 [Release workflow](.github/workflows/release.yml) runs the tests, builds binaries for

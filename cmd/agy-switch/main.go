@@ -11,9 +11,6 @@ import (
 	"strings"
 )
 
-// version is set at build time with -ldflags "-X main.version=...".
-var version = "dev"
-
 const usage = `usage: agy-switch [--version] COMMAND [ARGS]
 
 Switch between Antigravity CLI (agy) accounts.
