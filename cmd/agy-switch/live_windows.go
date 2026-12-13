@@ -8,11 +8,11 @@ import (
 )
 
 // On Windows, agy keeps its login in the Credential Manager as a generic
-// credential named "gemini:antigravity".
+// credential named "gemini:antigravity-unified" (older versions: "gemini:antigravity").
 const credentialStoreName = "Windows Credential Manager"
 
 func readLiveToken() ([]byte, error) {
-	secret, err := keyring.Get(keyringService, keyringUser)
+	secret, err := getKeyringToken()
 	if err == nil {
 		return []byte(secret), nil
 	}
@@ -23,15 +23,14 @@ func readLiveToken() ([]byte, error) {
 }
 
 func writeLiveToken(data []byte) error {
-	if err := keyring.Set(keyringService, keyringUser, string(data)); err != nil {
+	if err := setKeyringToken(string(data)); err != nil {
 		return fmt.Errorf("could not write the Windows credential: %w", err)
 	}
 	return nil
 }
 
 func clearLiveToken() error {
-	err := keyring.Delete(keyringService, keyringUser)
-	if err != nil && !errors.Is(err, keyring.ErrNotFound) {
+	if err := deleteKeyringToken(); err != nil {
 		return fmt.Errorf("could not delete the Windows credential: %w", err)
 	}
 	return removeIfExists(liveTokenFile())

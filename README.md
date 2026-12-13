@@ -9,7 +9,7 @@ login for each profile in `~/.agy-switch/profiles/<name>/` and puts the right on
 place when you switch accounts.
 
 On Windows, `agy` stores its login in the Windows Credential Manager (a generic credential
-named `gemini:antigravity`), and `agy-switch` reads and writes it there.
+named `gemini:antigravity-unified`, or `gemini:antigravity` in older versions), and `agy-switch` reads and writes it there.
 
 Saved profiles are unencrypted files, protected only by their permissions (0700/0600), even
 when `agy` itself uses the keyring.

@@ -35,7 +35,7 @@ var keyringAvailable = sync.OnceValue(func() bool {
 
 func readLiveToken() ([]byte, error) {
 	if keyringAvailable() {
-		secret, err := keyring.Get(keyringService, keyringUser)
+		secret, err := getKeyringToken()
 		if err == nil {
 			return []byte(secret), nil
 		}
@@ -50,7 +50,7 @@ func writeLiveToken(data []byte) error {
 	if !keyringAvailable() {
 		return atomicWrite(liveTokenFile(), data)
 	}
-	if err := keyring.Set(keyringService, keyringUser, string(data)); err != nil {
+	if err := setKeyringToken(string(data)); err != nil {
 		return fmt.Errorf("could not write the system keyring: %w", err)
 	}
 	return nil
@@ -58,14 +58,8 @@ func writeLiveToken(data []byte) error {
 
 func clearLiveToken() error {
 	if keyringAvailable() {
-		for range 100 {
-			err := keyring.Delete(keyringService, keyringUser)
-			if errors.Is(err, keyring.ErrNotFound) {
-				break
-			}
-			if err != nil {
-				return fmt.Errorf("could not delete from the system keyring: %w", err)
-			}
+		if err := deleteKeyringToken(); err != nil {
+			return fmt.Errorf("could not delete from the system keyring: %w", err)
 		}
 	}
 	return removeIfExists(liveTokenFile())

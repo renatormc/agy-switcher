@@ -19,10 +19,13 @@ import (
 const (
 	tokenFile       = "antigravity-oauth-token"
 	keyringService  = "gemini"
-	keyringUser     = "antigravity"
 	maxBackups      = 10
 	timestampLayout = "2006-01-02T15:04:05-07:00"
 )
+
+// Keyring user names agy has used for its login, newest first. agy 1.5 stores a
+// "unified" token as antigravity-unified; older versions used antigravity.
+var keyringUsers = []string{"antigravity-unified", "antigravity"}
 
 var nameRE = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`)
 
